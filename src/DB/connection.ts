@@ -1,8 +1,9 @@
 import mongoose from 'mongoose'
+import { env } from '../config/env'; 
 
  const DBConnection = async () => {
-  return await mongoose.connect(process.env.DB_URL as string)
-    .then(() => {
+return await mongoose.connect(env.mongoUri) 
+ .then(() => {
       console.log("Database connected successfully")
     })
     .catch((err) => {

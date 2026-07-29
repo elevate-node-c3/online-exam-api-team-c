@@ -7,6 +7,7 @@ import { signAccessToken } from '../../utils/jwt';
 import { generateOTP, hashOTP, generateSecureToken, hashToken } from '../../utils/otp';
 import { sendOTPEmail } from '../../utils/mailer';
 import { env } from '../../config/env';
+
 import {
   RegisterInput,
   LoginInput,

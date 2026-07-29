@@ -18,6 +18,6 @@ export const verifyToken = ({
 }: {
   token: string,
   signature: string,
-}):JwtPayload => {//because TS needs to know what type of data will be returned so we are specifying JwtPayload.
-  return jwt.verify(token, signature) as JwtPayload//verify=>decode token :: checks token validity [means if token is tampered or expired] as JwtPayload 
+}):JwtPayload => {
+  return jwt.verify(token, signature) as JwtPayload
 }

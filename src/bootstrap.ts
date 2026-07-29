@@ -3,6 +3,9 @@ import 'dotenv/config'
 import cors from 'cors'
 import DBConnection from './DB/connection'
 import authRoutes from './modules/auth/auth.routes'
+import userRoutes from './modules/user/user.routes'
+import diplomaRoutes from './modules/diploma/diploma.routes'
+import quizRoutes from './modules/quiz/quiz.routes';
 
 interface IError extends Error {
   statusCode?: number
@@ -16,9 +19,11 @@ const bootstrap =  async()=>{
     app.use(express.json())
     await DBConnection()
     
-    // Routes
+    
     app.use('/api/auth', authRoutes)
-
+    app.use('/api/users', userRoutes)
+    app.use('/api/diplomas',diplomaRoutes)
+    app.use('/api/quizzes', quizRoutes);
 
 app.use((err: IError, req: Request, res: Response, next: NextFunction) => {  
   res.status(err.statusCode || 500  ).json({
@@ -28,7 +33,7 @@ app.use((err: IError, req: Request, res: Response, next: NextFunction) => {
   })
 })
 
-  app.use((req, res) => {
+app.use((req, res) => {
   res.status(404).send('Not found')
 })
 

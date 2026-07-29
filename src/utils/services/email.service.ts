@@ -1,24 +1,22 @@
 import nodemailer from "nodemailer";
+import { env } from "../../config/env"; 
 
-export const SendEmail = ({ to, subject, html }: { to: string, subject: string, html: string }) => {
+export const SendEmail = async ({ to, subject, html }: { to: string; subject: string; html: string }) => {
   const transportOptions = {
-    service: "gmail", 
+    service: "gmail",
     auth: {
-       user: process.env.EMAIL,
-       pass: process.env.PASS
+      user: env.smtp.user, 
+      pass: env.smtp.pass, 
     },
     tls: { rejectUnauthorized: false }
-  }
-  const transporter = nodemailer.createTransport(transportOptions)
-  const main = async () => {
-    const info = await transporter.sendMail({
-      from: `Social App${process.env.EMAIL}`,
-      to,
-      subject,
-      html
-    })
-  }
-  main().catch((error)=>{
-    console.log(error)
-  })
-}
+  };
+
+  const transporter = nodemailer.createTransport(transportOptions);
+
+  const info = await transporter.sendMail({
+    from: env.smtp.from, 
+    to,
+    subject,
+    html
+  });
+};
