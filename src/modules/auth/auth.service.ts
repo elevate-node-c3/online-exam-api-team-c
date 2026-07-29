@@ -7,7 +7,6 @@ import { signAccessToken } from '../../utils/jwt';
 import { generateOTP, hashOTP, generateSecureToken, hashToken } from '../../utils/otp';
 import { sendOTPEmail } from '../../utils/mailer';
 import { env } from '../../config/env';
-
 import {
   RegisterInput,
   LoginInput,
@@ -15,9 +14,6 @@ import {
   VerifyOtpInput,
   ResetPasswordInput
 } from './auth.validation';
-
-const SALT_ROUNDS = 10;
-
 interface AuthResult {
   user: {
     id: string;
@@ -28,6 +24,7 @@ interface AuthResult {
   };
   token: string;
 }
+const SALT_ROUNDS = 10;
 
 const userRepo = new userRepository();
 

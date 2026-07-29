@@ -1,37 +1,26 @@
-import { asyncHandler } from 'utils/asyncHandler';
-import { Request, Response, NextFunction } from 'express';
-import { DiplomaRepo } from 'DB/repos/diploma.repo';
-import { QuizRepo } from 'DB/repos/quiz.repo';
+import { asyncHandler } from '../../utils/asyncHandler';
+import { Request, Response } from 'express';
+import { DiplomaService } from './diploma.services';
 
-
-    const quizRepo = new QuizRepo();
-    const repo = new DiplomaRepo();
-
+const diplomaService = new DiplomaService();
 
 export const getAllDiplomas = asyncHandler(async (req: Request, res: Response) => {
+  const diplomas = await diplomaService.getAllDiplomas();
 
-    const diplomas = await repo.getAllDiplomas();
-    
-    res.status(200).json({
+  res.status(200).json({
     status: 'success',
     results: diplomas.length,
     data: diplomas,
   });
-
 })
 
-
-
 export const getDiplomaQuizzes = asyncHandler(async (req: Request, res: Response) => {
+  const diplomaId = req.params.diplomaId as string;
+  const quizzes = await diplomaService.getDiplomaQuizzes(diplomaId);
 
-    const diplomaId = req.params.diplomaId as string;
-    
-    const quizzes = await quizRepo.getQuizzesByDiploma(diplomaId);
-
-    res.status(200).json({
+  res.status(200).json({
     status: 'success',
     results: quizzes.length,
     data: quizzes,
-    });
-
-});
+  });
+})
