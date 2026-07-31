@@ -1,0 +1,26 @@
+import { asyncHandler } from '../../utils/asyncHandler';
+import { Request, Response } from 'express';
+import { DiplomaService } from './diploma.service';
+
+const diplomaService = new DiplomaService();
+
+export const getAllDiplomas = asyncHandler(async (req: Request, res: Response) => {
+  const diplomas = await diplomaService.getAllDiplomas();
+
+  res.status(200).json({
+    status: 'success',
+    results: diplomas.length,
+    data: diplomas,
+  });
+})
+
+export const getDiplomaQuizzes = asyncHandler(async (req: Request, res: Response) => {
+  const diplomaId = req.params.diplomaId as string;
+  const quizzes = await diplomaService.getDiplomaQuizzes(diplomaId);
+
+  res.status(200).json({
+    status: 'success',
+    results: quizzes.length,
+    data: quizzes,
+  });
+})
