@@ -1,12 +1,3 @@
-// Each factory below creates its OWN mock instance internally (no reference
-// to any variable declared outside the factory). This avoids the classic
-// "Cannot access 'mockX' before initialization" hoisting bug: TypeScript
-// emits all `import`-derived require() calls at the very top of the file,
-// which run BEFORE any plain `const` declared in this file gets a chance
-// to execute - so a factory that reaches out to an external "mock..." const
-// can find it not yet initialized. Keeping everything inside the factory
-// sidesteps that timing problem completely.
-
 jest.mock('DB/repos/quiz.repo', () => {
   const instance = { findOne: jest.fn() }
   return { QuizRepo: jest.fn(() => instance) }
@@ -47,9 +38,7 @@ import { Quiz } from 'DB/models/quiz.model'
 import { Question } from 'DB/models/questions.model'
 import { QuizAttemptModel } from 'DB/models/quizAttempts.model'
 
-// `new QuizRepo()` here returns the SAME shared instance that
-// quiz.services.ts itself is holding internally (see comment above) -
-// so configuring these lets us control what the service "sees".
+
 const mockQuizRepo = new QuizRepo() as any
 const mockQuestionRepo = new QuestionRepo() as any
 const mockQuizAttemptRepo = new QuizAttemptRepo() as any
