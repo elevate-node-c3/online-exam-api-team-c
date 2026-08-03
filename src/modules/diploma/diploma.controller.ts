@@ -1,6 +1,6 @@
 import { asyncHandler } from '../../utils/asyncHandler';
 import { Request, Response } from 'express';
-import { DiplomaService } from './diploma.service';
+import { DiplomaService } from './diploma.services';
 
 const diplomaService = new DiplomaService();
 

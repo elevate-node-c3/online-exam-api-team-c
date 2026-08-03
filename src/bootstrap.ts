@@ -3,7 +3,7 @@ import 'dotenv/config'
 import cors from 'cors'
 import DBConnection from './DB/connection'
 import authRoutes from './modules/auth/auth.routes'
-import userRoutes from './modules/profile/user.routes'
+import profileRoutes from './modules/profile/profile.routes'
 import diplomaRoutes from './modules/diploma/diploma.routes'
 import quizRoutes from './modules/quiz/quiz.routes';
 
@@ -21,7 +21,7 @@ const bootstrap =  async()=>{
     
     
     app.use('/api/auth', authRoutes)
-    app.use('/api/users', userRoutes)
+    app.use('/api/users', profileRoutes)
     app.use('/api/diplomas',diplomaRoutes)
     app.use('/api/quizzes', quizRoutes);
 

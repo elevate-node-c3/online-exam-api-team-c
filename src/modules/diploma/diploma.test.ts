@@ -1,4 +1,4 @@
-import { DiplomaService } from './diploma.service';
+import { DiplomaService } from './diploma.services';
 import { DiplomaRepo } from 'DB/repos/diploma.repo';
 import { QuizRepo } from 'DB/repos/quiz.repo';
 

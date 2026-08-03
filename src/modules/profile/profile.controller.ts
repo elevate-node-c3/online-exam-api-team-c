@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { profileService } from "./profile.service";
+import { profileService } from "./profile.services";
 import { asyncHandler } from "../../utils/asyncHandler";
 
 export const getProfile = asyncHandler(

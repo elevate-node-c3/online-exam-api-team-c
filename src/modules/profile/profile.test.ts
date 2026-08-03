@@ -1,4 +1,4 @@
-import { ProfileService } from './profile.service';
+import { ProfileService } from './profile.services';
 import { userRepository } from 'DB/repos/user.repo';
 
 // تعريف الميثود الوهمية مباشرة
